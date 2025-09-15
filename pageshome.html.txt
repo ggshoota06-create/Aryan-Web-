@@ -1,0 +1,6 @@
+<div class="card">
+  <h2>Bienvenue — Irish Connection (demo)</h2>
+  <p class="article-meta">Dernière mise à jour : 15 sept. 2025</p>
+  <p>Ceci est une démo de site de documentation de type GitBook. Utilise la navigation à gauche pour parcourir les chapitres. Remplace ce contenu par ton propre texte.</p>
+</div>
+

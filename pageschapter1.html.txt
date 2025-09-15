@@ -1,0 +1,10 @@
+<div class="card">
+  <h2>Chapitre 1 — Introduction</h2>
+  <p class="article-meta">Chapitre 1 • Lecture rapide</p>
+  <p>Ici tu peux ajouter du contenu découpé en sections, images, listes, etc. Exemple :</p>
+  <ul>
+    <li>But</li>
+    <li>Prérequis</li>
+    <li>Guide pas à pas</li>
+  </ul>
+</div>

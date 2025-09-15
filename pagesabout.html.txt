@@ -1,0 +1,5 @@
+<div class="card">
+  <h2>À propos</h2>
+  <p class="article-meta">Auteur • Demo</p>
+  <p>Texte à propos du projet. Explique la mission, les contacts et les ressources.</p>
+</div>

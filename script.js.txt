@@ -1,0 +1,56 @@
+// Simple client-side router + content loader
+const contentEl = document.getElementById('content');
+const links = document.querySelectorAll('.nav a');
+const pages = {
+  home: 'pages/home.html',
+  about: 'pages/about.html',
+  chapter1: 'pages/chapter1.html',
+  chapter2: 'pages/chapter2.html'
+};
+
+async function loadPage(key){
+  const path = pages[key] || pages.home;
+  try {
+    const res = await fetch(path);
+    if(!res.ok) throw new Error('Page introuvable');
+    const html = await res.text();
+    contentEl.innerHTML = html;
+    history.pushState({key}, '', links[0].href === '/' && key==='home' ? '/' : '/'+key);
+    highlightActive(key);
+  } catch(e){
+    contentEl.innerHTML = `<div class="card"><h2>Erreur</h2><p>Impossible de charger la page.</p></div>`;
+  }
+}
+
+function highlightActive(key){
+  links.forEach(a=>{
+    a.classList.toggle('active', a.dataset.path===key);
+  });
+}
+
+links.forEach(a=>{
+  a.addEventListener('click', e=>{
+    e.preventDefault();
+    loadPage(a.dataset.path);
+  });
+});
+
+// search simple: highlight pages that contain the term
+document.getElementById('search').addEventListener('input', async (e)=>{
+  const term = e.target.value.toLowerCase().trim();
+  // naive: search in pages' text (small site)
+  for(const k of Object.keys(pages)){
+    const res = await fetch(pages[k]);
+    const txt = (await res.text()).toLowerCase();
+    const link = document.querySelector(`.nav a[data-path="${k}"]`);
+    if(term === '' || txt.includes(term)) link.style.display = '';
+    else link.style.display = 'none';
+  }
+});
+
+// initial load
+window.addEventListener('popstate', (ev)=>{
+  const key = (ev.state && ev.state.key) || 'home';
+  loadPage(key);
+});
+loadPage('home');

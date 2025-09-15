@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Irish Connection — Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="site">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <h1>Irish Connection</h1>
+        <small>Documentation / Guide</small>
+      </div>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="/" data-path="home">Accueil</a></li>
+          <li><a href="/about" data-path="about">À propos</a></li>
+          <li class="section-title">Chapitres</li>
+          <li><a href="/chapter1" data-path="chapter1">Chapitre 1 — Intro</a></li>
+          <li><a href="/chapter2" data-path="chapter2">Chapitre 2 — Topic</a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <input id="search" placeholder="Rechercher..." />
+      </div>
+    </aside>
+
+    <main class="content" id="content">
+      <!-- contenu chargé par JS -->
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
